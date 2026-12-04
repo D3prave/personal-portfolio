@@ -66,7 +66,7 @@ export const portfolio: PortfolioData = {
       },
       {
         title: "KU student assistant work",
-        text: "Work across KU's student-facing RAG chatbot crawler, research infrastructure support, technical documentation, and SampTA web operations.",
+        text: "Work across KU's live student-facing RAG chatbot (data pipeline, content dashboard, evaluation), research infrastructure support, technical documentation, and SampTA web operations.",
       },
       {
         title: "Data-intensive systems",
@@ -92,7 +92,7 @@ export const portfolio: PortfolioData = {
       },
       {
         title: "KU Eichst\u00e4tt-Ingolstadt",
-        detail: "Student Assistant - Crawler, research infrastructure, and web operations",
+        detail: "Student Assistant - AI chatbot, research infrastructure, and web operations",
       },
     ],
     focusAreas: [
@@ -150,26 +150,26 @@ export const portfolio: PortfolioData = {
   },
   featuredProjects: [
     {
-      name: "KU AI Chatbot Crawler",
+      name: "KU AI Chatbot Pipeline",
       emphasis:
-        "Current university role. Sole developer of the Python crawling and ingestion pipeline for KU's student-facing RAG chatbot.",
+        "Current university role. Sole developer of the data pipeline, content dashboard, and evaluation behind KUala, KU's live student-facing RAG chatbot.",
       summary:
-        "A crawler that maps and extracts roughly 20,200 German and English pages from ku.de into AnythingLLM-ready JSONL records.",
+        "A pipeline that maps about 39,000 German and English pages and 8,300 PDFs on ku.de and updates the live chatbot's knowledge every night.",
       description:
-        "As a student assistant at KU Eichst\u00e4tt-Ingolstadt, I developed and maintain the end-to-end pipeline behind the university's student-facing RAG chatbot. It crawls multilingual web and PDF content, processes scanned documents with OCR, updates AnythingLLM selectively through content hashes, and produces coverage and quality evidence for every run.",
+        "As a student assistant at KU Eichst\u00e4tt-Ingolstadt, I developed and maintain the end-to-end pipeline behind the university's student-facing RAG chatbot. It crawls multilingual web and PDF content, processes scanned documents with OCR, updates AnythingLLM selectively through content hashes, and produces coverage and quality evidence for every run. It now feeds the live bot on a Qdrant vector database, with a content dashboard for staff and a test set to check answer quality.",
       proof: [
-        { value: "20.2K", label: "pages covered" },
-        { value: "15.5K", label: "German pages" },
-        { value: "4.6K", label: "English pages" },
-        { value: "JSONL", label: "RAG output" },
+        { value: "39K", label: "pages mapped" },
+        { value: "8.3K", label: "PDFs" },
+        { value: "Nightly", label: "live updates" },
+        { value: "165", label: "test questions" },
       ],
       highlights: [
         "Replaced a failing off-the-shelf scraper with a staged crawl, PDF fetch, OCR, and deduplication pipeline that checkpoints between stages.",
-        "Discovers German and English content through sitemaps and extracts main content through whitelist-based rules, with configurable URL-prefix and language scopes.",
-        "Uses SQLite crawl state and resumable incremental recrawls to handle large refreshes reliably.",
-        "Integrates with the AnythingLLM REST API using content hashes, skipping unchanged pages and replacing only changed documents.",
-        "Audits coverage against both the sitemap and the university CMS page tree, alongside error, render, duplication, and content-quality reports.",
-        "Ships as a documented Docker image with a network-free pytest suite for reproducible deployment and handover.",
+        "Uses sitemap discovery, SQLite crawl state, and content hashes, so refreshes resume cleanly and only changed documents are replaced in AnythingLLM.",
+        "Audits coverage against the sitemap and the university CMS page tree, and ships as a documented Docker image with a network-free pytest suite.",
+        "Switched the live bot to a Qdrant vector database and runs refresh and push every night via cron, with failure alerts and a weekly test run.",
+        "Built a content dashboard with KU single sign-on where staff propose changes to what the bot knows, and an admin approves them before they reach the live bot.",
+        "Built a 165-question test set with automatic scoring, used to tune retrieval settings, page pinning, and the system prompt.",
       ],
       tech: [
         "Python",
@@ -182,11 +182,12 @@ export const portfolio: PortfolioData = {
         "pytest",
         "Docker",
         "AnythingLLM",
+        "Qdrant",
         "REST API",
         "JSONL",
         "CLI tooling",
       ],
-      badges: ["Current Role", "RAG Pipeline", "20.2K Pages"],
+      badges: ["Current Role", "Live RAG Chatbot", "39K Pages"],
       visual: "graph",
     },
     {
@@ -560,11 +561,12 @@ export const portfolio: PortfolioData = {
       organization: "KU Eichst\u00e4tt-Ingolstadt",
       period: "Jan 2026 - Present",
       summary:
-        "Support KU work across an AI chatbot crawler, research infrastructure, documentation, and SampTA web operations.",
+        "Support KU work across a live AI chatbot, research infrastructure, documentation, and SampTA web operations.",
       bullets: [
-        "AI chatbot crawler: Solely developed and maintained the Python crawling and ingestion pipeline behind KU's student-facing RAG chatbot, replacing a failing scraper and producing AnythingLLM-compatible JSONL from German and English ku.de content.",
-        "Pipeline and ingestion: Built a checkpointed crawl, PDF fetch, OCR, and deduplication workflow with sitemap discovery, whitelist-based extraction, SQLite state, resumable incremental recrawls, and content-hash-aware AnythingLLM REST updates.",
-        "QA and delivery: Audited coverage against the sitemap and CMS page tree, generated error and content-quality reports, added render audits and network-free tests, and containerized the documented pipeline with Docker for handover.",
+        "AI chatbot (KUala): Sole developer of the Python pipeline behind KU's live student RAG chatbot, replacing a failing scraper. Switched the live bot to a Qdrant vector database.",
+        "Pipeline: Checkpointed crawl, PDF, OCR, and deduplication over about 39,000 pages and 8,300 PDFs, with sitemap discovery, SQLite state, and incremental, hash-aware AnythingLLM updates, run nightly with failure alerts.",
+        "Content dashboard: Built a web dashboard with KU single sign-on where staff propose changes to the bot's content and an admin approves them before they go live.",
+        "Evaluation: Built coverage audits against the sitemap and CMS page tree and a 165-question test set with automatic scoring, used to tune retrieval settings and the system prompt.",
         "Student research assistant: Supported Geography research workflows on the FAU Linux/SLURM cluster, including access setup, data transfer, execution support, and troubleshooting.",
         "Documentation: Wrote user-facing guidance for SSH access, remote execution, and cluster usage for non-technical researchers.",
         "Conference website: Developed and helped maintain the SampTA conference website, supporting content updates, hosting, and ongoing web operations.",
