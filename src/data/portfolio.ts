@@ -4,7 +4,7 @@ const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace
 
 export const portfolio: PortfolioData = {
   brand: "Jakub Wi\u015bniewski",
-  roleLabel: "Developer focused on backend engineering, web crawling, enterprise systems, and data analytics",
+  roleLabel: "Developer focused on LLM and RAG systems, backend engineering, and data pipelines",
   navigation: [
     { label: "About", href: "#about" },
     { label: "Projects", href: "#featured-projects" },
@@ -13,17 +13,18 @@ export const portfolio: PortfolioData = {
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    eyebrow: "Backend engineering, ML workflows, and data-heavy software systems",
+    eyebrow: "LLM and RAG systems, backend engineering, and data pipelines",
     magicLabel: "Focused on",
     magicWords: [
+      "RAG systems",
       "backend systems",
       "ML workflows",
       "analytics products",
       "research tooling",
     ],
-    title: "I build backend systems that make complex data work in the real world.",
+    title: "I build LLM, RAG, and backend systems for real users.",
     description:
-      "I'm a backend-focused M.Sc. AI student at FAU with a B.Sc. in Data Science and experience in enterprise application portfolio governance, web crawling, research computing, and data-intensive software systems. I focus on backend engineering, RAG/analytics pipelines, and practical machine learning.",
+      "I'm an M.Sc. AI student at FAU with a B.Sc. in Data Science. I build the data pipeline, content dashboard, and evaluation behind KU's live student chatbot, and wrote my bachelor's thesis on detecting LLM hallucinations. I also bring experience in enterprise IT architecture, web crawling, and HPC research computing.",
     ctas: [
       { label: "View Featured Work", href: "#featured-projects", variant: "primary" },
       { label: "View Experience", href: "#experience", variant: "secondary" },
@@ -42,7 +43,7 @@ export const portfolio: PortfolioData = {
       },
       {
         label: "Focus",
-        value: "Backend, ML, analytics",
+        value: "LLMs, RAG, backend",
       },
       {
         label: "Studying",
@@ -79,7 +80,7 @@ export const portfolio: PortfolioData = {
     eyebrow: "About",
     title: "A developer profile grounded in real systems, real users, and real constraints.",
     description:
-      "My background combines enterprise application portfolio governance, web crawling, research computing, backend engineering, and practical machine learning.",
+      "My background combines LLM and RAG systems, backend engineering, web crawling, research computing, and enterprise IT architecture.",
     paragraphs: [
       "I completed my B.Sc. in Data Science at KU Eichst\u00e4tt-Ingolstadt with the thesis \"Detecting Hallucinations in Large Language Models Using Semantic Entropy\", and I am now studying for an M.Sc. in Artificial Intelligence at FAU Erlangen-N\u00fcrnberg.",
       "My work has spanned LeanIX application portfolio governance, enterprise architecture documentation, university RAG data pipelines, research infrastructure, and conference website work, which means documentation quality, technical clarity, operational reliability, and communication with different audiences all matter.",
